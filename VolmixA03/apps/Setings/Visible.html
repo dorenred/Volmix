@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Настройки - Volmix S03</title>
+    <link rel="stylesheet" href="Visible.css">
+</head>
+<body>
+    <div class="phone-container">
+        <div class="app-header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <h1>Настройки</h1>
+            <button class="search-settings-btn" onclick="searchSettings()">🔍</button>
+        </div>
+
+        <div class="search-section" id="searchSection" style="display: none;">
+            <input type="text" placeholder="Поиск в настройках..." id="settingsSearch" oninput="filterSettings()">
+        </div>
+
+        <div class="profile-section">
+            <div class="profile-avatar">👤</div>
+            <div class="profile-info">
+                <h2>Volmix User</h2>
+                <p>Volmix S03 • MiStoraOS 10.0</p>
+            </div>
+        </div>
+
+        <div class="settings-list" id="settingsList">
+            <div class="settings-group">
+                <h3 class="group-title">Сеть и интернет</h3>
+                <div class="setting-item" onclick="toggleSetting('wifi')">
+                    <div class="setting-left">
+                        <span class="setting-icon">📶</span>
+                        <div>
+                            <div class="setting-name">Wi-Fi</div>
+                            <div class="setting-value" id="wifiValue">Volmix_Network_5G</div>
+                        </div>
+                    </div>
+                    <span class="setting-arrow">›</span>
+                </div>
+                <div class="setting-item" onclick="toggleSetting('bluetooth')">
+                    <div class="setting-left">
+                        <span class="setting-icon">🔵</span>
+                        <div>
+                            <div class="setting-name">Bluetooth</div>
+                            <div class="setting-value" id="btValue">Выключено</div>
+                        </div>
+                    </div>
+                    <span class="setting-arrow">›</span>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h3 class="group-title">Устройство</h3>
+                <div class="setting-item" onclick="showDisplaySettings()">
+                    <div class="setting-left">
+                        <span class="setting-icon">🖥️</span>
+                        <div>
+                            <div class="setting-name">Дисплей</div>
+                            <div class="setting-value">AMOLED 120 Гц</div>
+                        </div>
+                    </div>
+                    <span class="setting-arrow">›</span>
+                </div>
+                <div class="setting-item" onclick="showBatteryInfo()">
+                    <div class="setting-left">
+                        <span class="setting-icon">🔋</span>
+                        <div>
+                            <div class="setting-name">Батарея</div>
+                            <div class="setting-value">5000 мАч • 95%</div>
+                        </div>
+                    </div>
+                    <span class="setting-arrow">›</span>
+                </div>
+                <div class="setting-item" onclick="showStorageInfo()">
+                    <div class="setting-left">
+                        <span class="setting-icon">💾</span>
+                        <div>
+                            <div class="setting-name">Память</div>
+                            <div class="setting-value">256 ГБ • свободно 210 ГБ</div>
+                        </div>
+                    </div>
+                    <span class="setting-arrow">›</span>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h3 class="group-title">Система</h3>
+                <div class="setting-item" onclick="showAbout()">
+                    <div class="setting-left">
+                        <span class="setting-icon">ℹ️</span>
+                        <div>
+                            <div class="setting-name">О телефоне</div>
+                            <div class="setting-value">Volmix S03 • MiStoraOS 10.0</div>
+                        </div>
+                    </div>
+                    <span class="setting-arrow">›</span>
+                </div>
+                <div class="setting-item" onclick="checkUpdates()">
+                    <div class="setting-left">
+                        <span class="setting-icon">🔄</span>
+                        <div>
+                            <div class="setting-name">Обновление системы</div>
+                            <div class="setting-value">MiStoraOS 10.0</div>
+                        </div>
+                    </div>
+                    <span class="setting-arrow">›</span>
+                </div>
+                <div class="setting-item" onclick="runSetupWizard()">
+                    <div class="setting-left">
+                        <span class="setting-icon">🔧</span>
+                        <div>
+                            <div class="setting-name">Начальная настройка</div>
+                            <div class="setting-value">Запустить мастер настройки</div>
+                        </div>
+                    </div>
+                    <span class="setting-arrow">›</span>
+                </div>
+                <div class="setting-item reset-item" onclick="resetPhone()">
+                    <div class="setting-left">
+                        <span class="setting-icon">⚠️</span>
+                        <div>
+                            <div class="setting-name">Сброс телефона</div>
+                            <div class="setting-value">Восстановление заводских настроек</div>
+                        </div>
+                    </div>
+                    <span class="setting-arrow">›</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно подтверждения сброса -->
+        <div class="modal" id="resetModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>⚠️ Сброс телефона</h2>
+                </div>
+                <div class="modal-body">
+                    <p>Вы уверены, что хотите сбросить телефон до заводских настроек?</p>
+                    <p style="color: #f44336; font-size: 0.8rem; margin-top: 10px;">
+                        Все данные будут удалены. Телефон перезагрузится и запустит начальную настройку.
+                    </p>
+                    <div class="modal-actions">
+                        <button class="modal-btn cancel-btn" onclick="closeResetModal()">Отмена</button>
+                        <button class="modal-btn confirm-reset-btn" onclick="confirmReset()">Сбросить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <iframe src="downMenu.html" class="bottom-nav-frame" frameborder="0" scrolling="no"></iframe>
+    </div>
+
+    <script src="Index.js"></script>
+</body>
+</html>

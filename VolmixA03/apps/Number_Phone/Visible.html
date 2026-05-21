@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Номера - VolmixS01</title>
+    <link rel="stylesheet" href="Visible.css">
+</head>
+<body>
+    <div class="phone-container">
+        <!-- Хедер -->
+        <div class="app-header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <h1>Номера</h1>
+            <button class="add-btn" onclick="addContact()">+</button>
+        </div>
+
+        <!-- Поиск контактов -->
+        <div class="search-section">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Поиск контактов..." id="searchContact" oninput="filterContacts()">
+            </div>
+        </div>
+
+        <!-- Избранные контакты -->
+        <div class="favorites-section" id="favoritesSection">
+            <h3 class="section-title">Избранные</h3>
+            <div class="favorites-list" id="favoritesList">
+                <!-- Динамическое заполнение -->
+            </div>
+        </div>
+
+        <!-- Все контакты -->
+        <div class="contacts-section">
+            <h3 class="section-title">Все контакты</h3>
+            <div class="contacts-list" id="contactsList">
+                <!-- Динамическое заполнение -->
+            </div>
+        </div>
+
+        <!-- Модальное окно добавления контакта -->
+        <div class="modal" id="addContactModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Новый контакт</h2>
+                    <button class="close-modal" onclick="closeModal()">✕</button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" placeholder="Имя" id="contactName">
+                    <input type="tel" placeholder="Номер телефона" id="contactPhone">
+                    <input type="email" placeholder="Email" id="contactEmail">
+                    <label class="favorite-check">
+                        <input type="checkbox" id="contactFavorite">
+                        <span>Добавить в избранное</span>
+                    </label>
+                    <button class="save-btn" onclick="saveContact()">Сохранить</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно деталей контакта -->
+        <div class="modal" id="contactDetailModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="detailName">Контакт</h2>
+                    <button class="close-modal" onclick="closeDetailModal()">✕</button>
+                </div>
+                <div class="modal-body contact-detail">
+                    <div class="contact-avatar" id="detailAvatar">👤</div>
+                    <div class="detail-info">
+                        <p><strong>Телефон:</strong> <span id="detailPhone"></span></p>
+                        <p><strong>Email:</strong> <span id="detailEmail"></span></p>
+                    </div>
+                    <div class="detail-actions">
+                        <button class="action-btn call-btn" onclick="callContact()">📞 Позвонить</button>
+                        <button class="action-btn message-btn" onclick="messageContact()">💬 Сообщение</button>
+                        <button class="action-btn delete-btn" onclick="deleteContact()">🗑️ Удалить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Нижняя навигация -->
+        <iframe src="downMenu.html" class="bottom-nav-frame" frameborder="0"></iframe>
+    </div>
+
+    <script src="Index.js"></script>
+</body>
+</html>

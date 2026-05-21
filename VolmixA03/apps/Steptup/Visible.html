@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Настройка - Volmix S03</title>
+    <link rel="stylesheet" href="Visible.css">
+</head>
+<body>
+    <div class="phone-container">
+        <!-- Статус бар -->
+        <div class="status-bar">
+            <span class="status-time">12:45</span>
+            <div class="status-icons">
+                <span>5G</span>
+                <span>▮▮▮▮</span>
+                <span>🔋 95%</span>
+            </div>
+        </div>
+
+        <!-- Прогресс -->
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">
+                Шаг <span id="currentStepNum">1</span> из <span id="totalStepsNum">5</span>
+            </div>
+        </div>
+
+        <!-- Шаг 1: Приветствие -->
+        <div class="step active" id="step1">
+            <div class="step-content">
+                <div class="illustration">
+                    <div class="phone-illustration">
+                        <div class="phone-body">
+                            <div class="phone-screen">
+                                <span>VOLMIX</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h1 class="title">Добро пожаловать в Volmix S03</h1>
+                <p class="subtitle">Новое поколение смартфонов с MiStoraOS 10.0</p>
+                <div class="features">
+                    <div class="feature">
+                        <span>🚀</span>
+                        <span>Производительность A16</span>
+                    </div>
+                    <div class="feature">
+                        <span>📸</span>
+                        <span>Камера 50 МП</span>
+                    </div>
+                    <div class="feature">
+                        <span>🔒</span>
+                        <span>Безопасность данных</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Шаг 2: Язык -->
+        <div class="step" id="step2">
+            <div class="step-content">
+                <div class="illustration">
+                    <div class="globe-icon">🌐</div>
+                </div>
+                <h1 class="title">Выберите язык</h1>
+                <p class="subtitle">Основной язык интерфейса системы</p>
+                <div class="options-list">
+                    <label class="option-card selected">
+                        <input type="radio" name="language" value="ru" checked onchange="selectLanguage('ru')">
+                        <div class="option-content">
+                            <span class="option-flag">🇷🇺</span>
+                            <div class="option-info">
+                                <span class="option-name">Русский</span>
+                                <span class="option-desc">Russian</span>
+                            </div>
+                            <span class="option-check">✓</span>
+                        </div>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="language" value="en" onchange="selectLanguage('en')">
+                        <div class="option-content">
+                            <span class="option-flag">🇬🇧</span>
+                            <div class="option-info">
+                                <span class="option-name">English</span>
+                                <span class="option-desc">Английский</span>
+                            </div>
+                            <span class="option-check">✓</span>
+                        </div>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="language" value="de" onchange="selectLanguage('de')">
+                        <div class="option-content">
+                            <span class="option-flag">🇩🇪</span>
+                            <div class="option-info">
+                                <span class="option-name">Deutsch</span>
+                                <span class="option-desc">Немецкий</span>
+                            </div>
+                            <span class="option-check">✓</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Шаг 3: Wi-Fi -->
+        <div class="step" id="step3">
+            <div class="step-content">
+                <div class="illustration">
+                    <div class="wifi-icon">📶</div>
+                </div>
+                <h1 class="title">Подключение к Wi-Fi</h1>
+                <p class="subtitle">Выберите сеть для подключения к интернету</p>
+                <div class="options-list">
+                    <label class="option-card connected">
+                        <input type="radio" name="wifi" value="Volmix_Network" checked onchange="selectWifi('Volmix_Network')">
+                        <div class="option-content">
+                            <span class="option-icon">📶</span>
+                            <div class="option-info">
+                                <span class="option-name">Volmix_Network</span>
+                                <span class="option-desc">Подключено</span>
+                            </div>
+                            <span class="wifi-badge">✓</span>
+                        </div>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="wifi" value="Home_WiFi" onchange="selectWifi('Home_WiFi')">
+                        <div class="option-content">
+                            <span class="option-icon">📶</span>
+                            <div class="option-info">
+                                <span class="option-name">Home_WiFi</span>
+                                <span class="option-desc">Защищённая сеть</span>
+                            </div>
+                            <span class="wifi-lock">🔒</span>
+                        </div>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="wifi" value="Public_Free" onchange="selectWifi('Public_Free')">
+                        <div class="option-content">
+                            <span class="option-icon">📶</span>
+                            <div class="option-info">
+                                <span class="option-name">Public_Free</span>
+                                <span class="option-desc">Открытая сеть</span>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+                <button class="text-btn" onclick="skipWifi()">Пропустить</button>
+            </div>
+        </div>
+
+        <!-- Шаг 4: Аккаунт -->
+        <div class="step" id="step4">
+            <div class="step-content">
+                <div class="illustration">
+                    <div class="account-icon">👤</div>
+                </div>
+                <h1 class="title">Аккаунт Volmix</h1>
+                <p class="subtitle">Войдите или создайте новый аккаунт</p>
+                <div class="form-group">
+                    <input type="email" class="input-field" placeholder="Email" id="emailInput">
+                    <input type="password" class="input-field" placeholder="Пароль" id="passwordInput">
+                    <button class="primary-btn" onclick="login()">Войти</button>
+                    <button class="outline-btn" onclick="createAccount()">Создать аккаунт</button>
+                </div>
+                <button class="text-btn" onclick="skipLogin()">Пропустить</button>
+            </div>
+        </div>
+
+        <!-- Шаг 5: Завершение -->
+        <div class="step" id="step5">
+            <div class="step-content">
+                <div class="illustration">
+                    <div class="checkmark">✅</div>
+                </div>
+                <h1 class="title">Всё готово!</h1>
+                <p class="subtitle">Ваш Volmix S03 настроен и готов к использованию</p>
+                <div class="summary-card">
+                    <div class="summary-row">
+                        <span>Язык</span>
+                        <span id="summaryLanguage">Русский</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Wi-Fi</span>
+                        <span id="summaryWifi">Volmix_Network</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Аккаунт</span>
+                        <span id="summaryAccount">Не выполнен</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Навигация -->
+        <div class="bottom-nav">
+            <button class="nav-btn secondary" id="btnBack" onclick="prevStep()">
+                ← Назад
+            </button>
+            <div class="dots-indicator" id="dotsIndicator">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+            <button class="nav-btn primary" id="btnNext" onclick="nextStep()">
+                Далее
+            </button>
+        </div>
+    </div>
+
+    <script src="Index.js"></script>
+</body>
+</html>

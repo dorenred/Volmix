@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Камера - Volmix S03</title>
+    <link rel="stylesheet" href="Visible.css">
+</head>
+<body>
+    <div class="phone-container">
+        <!-- Видоискатель -->
+        <div class="viewfinder" id="viewfinder">
+            <div class="camera-grid">
+                <div class="grid-line"></div>
+                <div class="grid-line"></div>
+                <div class="grid-line"></div>
+                <div class="grid-line"></div>
+            </div>
+            
+            <!-- Захваченное фото -->
+            <div class="captured-photo" id="capturedPhoto" style="display: none;">
+                <img id="photoPreview" src="" alt="Фото">
+            </div>
+            
+            <!-- Индикатор съёмки -->
+            <div class="capture-indicator" id="captureIndicator"></div>
+        </div>
+
+        <!-- Верхняя панель -->
+        <div class="top-controls">
+            <button class="control-btn" onclick="goBack()">✕</button>
+            <div class="camera-modes">
+                <span class="mode active">Фото</span>
+                <span class="mode" onclick="switchMode('video')">Видео</span>
+                <span class="mode" onclick="switchMode('portrait')">Портрет</span>
+            </div>
+            <button class="control-btn" onclick="toggleFlash()" id="flashBtn">⚡</button>
+        </div>
+
+        <!-- Нижняя панель управления -->
+        <div class="bottom-controls">
+            <button class="control-btn gallery-btn" onclick="openGallery()">
+                <div class="gallery-preview" id="galleryPreview"></div>
+            </button>
+            
+            <button class="capture-btn" id="captureBtn" onclick="takePhoto()">
+                <div class="capture-inner"></div>
+            </button>
+            
+            <button class="control-btn" onclick="switchCamera()">🔄</button>
+        </div>
+
+        <!-- Режим просмотра фото -->
+        <div class="photo-review" id="photoReview" style="display: none;">
+            <div class="review-header">
+                <button onclick="deletePhoto()">🗑️</button>
+                <button onclick="savePhoto()">💾 Сохранить</button>
+                <button onclick="closeReview()">✕</button>
+            </div>
+        </div>
+
+        <iframe src="downMenu.html" class="bottom-nav-frame" frameborder="0" scrolling="no"></iframe>
+    </div>
+
+    <script src="Index.js"></script>
+</body>
+</html>

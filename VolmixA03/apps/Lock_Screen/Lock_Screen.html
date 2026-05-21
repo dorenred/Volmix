@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Volmix S02 - Экран блокировки</title>
+    <link rel="stylesheet" href="Lock_Screen.css">
+</head>
+<body>
+    <div class="phone-container">
+        <!-- Статус бар -->
+        <div class="status-bar">
+            <div class="status-left">
+                <span>5G</span>
+                <span>▮▮▮▮</span>
+            </div>
+            <div class="status-center">
+                <span id="statusTime">12:45</span>
+            </div>
+            <div class="status-right">
+                <span>Wi-Fi</span>
+                <span>🔋 92%</span>
+            </div>
+        </div>
+
+        <!-- Экран блокировки -->
+        <div class="lock-screen">
+            <!-- Часы -->
+            <div class="clock-section">
+                <h1 class="lock-time" id="lockTime">12:45</h1>
+                <p class="lock-date" id="lockDate">Четверг, 14 мая</p>
+            </div>
+
+            <!-- Информация об устройстве -->
+            <div class="device-info">
+                <p class="device-name">Volmix S02</p>
+                <p class="os-name">MiStoraOS 9.0 Cocies</p>
+            </div>
+
+            <!-- Область разблокировки -->
+            <div class="unlock-area" onclick="unlockPhone()">
+                <div class="unlock-icon">🔓</div>
+                <p class="unlock-text">Нажмите чтобы разблокировать</p>
+                <div class="swipe-hint">↑ Свайп вверх</div>
+            </div>
+
+            <!-- Быстрые действия -->
+            <div class="quick-actions">
+                <div class="quick-action" onclick="unlockToApp('Camera')">
+                    <span class="action-icon">📷</span>
+                    <span class="action-label">Камера</span>
+                </div>
+                <div class="quick-action" onclick="unlockToApp('Phone_Manager')">
+                    <span class="action-icon">📞</span>
+                    <span class="action-label">Телефон</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Индикатор домой -->
+        <div class="home-indicator"></div>
+    </div>
+
+    <script src="Lock_Screen.js"></script>
+</body>
+</html>

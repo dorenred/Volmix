@@ -1,0 +1,218 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow: hidden;
+}
+
+.phone-container {
+    width: 390px;
+    max-width: 95vw;
+    height: 844px;
+    max-height: 95vh;
+    background: linear-gradient(180deg, #0a0a18 0%, #12122a 100%);
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(108, 92, 231, 0.3);
+    position: relative;
+}
+
+/* Хедер */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.game-header h1 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #6C5CE7;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.score-display {
+    display: flex;
+    gap: 15px;
+    font-size: 0.85rem;
+    color: #a29bfe;
+}
+
+.score-display span {
+    font-weight: 600;
+    color: #FFD700;
+}
+
+/* Игровая область */
+.game-area {
+    flex: 1;
+    position: relative;
+    background: #0a0a14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Стартовый экран */
+.start-screen, .pause-screen, .game-over-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    backdrop-filter: blur(5px);
+}
+
+.start-content, .pause-content, .game-over-content {
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.snake-icon {
+    font-size: 5rem;
+    animation: bounce 2s infinite;
+    margin-bottom: 20px;
+}
+
+.game-over-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.start-content h2, .pause-content h2, .game-over-content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #6C5CE7;
+}
+
+.start-content p, .game-over-content p {
+    color: #aaa;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.start-btn, .restart-btn, .menu-btn {
+    background: #6C5CE7;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 8px;
+    transition: transform 0.1s;
+}
+
+.start-btn:active, .restart-btn:active, .menu-btn:active {
+    transform: scale(0.95);
+}
+
+.restart-btn {
+    background: #f39c12;
+}
+
+.menu-btn {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.controls-info {
+    margin-top: 20px;
+    color: #666;
+    font-size: 0.8rem;
+}
+
+.controls-info p {
+    margin-bottom: 5px;
+}
+
+/* Мобильные кнопки */
+.mobile-controls {
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.controls-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.horizontal-controls {
+    display: flex;
+    gap: 20px;
+}
+
+.control-btn {
+    width: 55px;
+    height: 55px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1.2rem;
+    border-radius: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.1s;
+}
+
+.control-btn:active {
+    background: rgba(108, 92, 231, 0.3);
+    transform: scale(0.9);
+}
+
+.pause-btn {
+    font-size: 1.5rem;
+    background: rgba(243, 156, 18, 0.2);
+}
+
+.bottom-nav-frame {
+    height: 70px;
+    width: 100%;
+    border: none;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}

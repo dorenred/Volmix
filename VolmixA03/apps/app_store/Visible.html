@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Volmix Store - Магазин приложений</title>
+    <link rel="stylesheet" href="Visible.css">
+</head>
+<body>
+    <div class="phone-container">
+        <!-- Хедер -->
+        <div class="app-header">
+            <button class="back-btn" onclick="goBackToMenu()">←</button>
+            <div class="header-center">
+                <h1 class="store-title">Volmix Store</h1>
+                <p class="store-subtitle">Магазин приложений</p>
+            </div>
+            <button class="search-btn" onclick="searchApps()">🔍</button>
+        </div>
+
+        <!-- Поисковая строка -->
+        <div class="search-bar" id="searchBar" style="display: none;">
+            <input type="text" placeholder="Поиск приложений..." id="searchInput" oninput="filterApps()">
+            <button onclick="closeSearch()">✕</button>
+        </div>
+
+        <!-- Категории -->
+        <div class="categories">
+            <button class="category-btn active" onclick="filterByCategory('all', this)">Все</button>
+            <button class="category-btn" onclick="filterByCategory('games', this)">Игры</button>
+            <button class="category-btn" onclick="filterByCategory('tools', this)">Инструменты</button>
+            <button class="category-btn" onclick="filterByCategory('social', this)">Соцсети</button>
+        </div>
+
+        <!-- Список приложений -->
+        <div class="app-list" id="storeApps">
+            <!-- Приложения будут загружены через Store.js -->
+        </div>
+
+        <!-- Нижняя навигация -->
+        <iframe src="downMenu.html" class="bottom-nav-frame" frameborder="0"></iframe>
+    </div>
+
+    <script src="Store.js"></script>
+    <script src="Index.js"></script>
+</body>
+</html>

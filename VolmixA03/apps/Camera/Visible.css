@@ -1,0 +1,238 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow: hidden;
+}
+
+.phone-container {
+    width: 390px;
+    max-width: 95vw;
+    height: 844px;
+    max-height: 95vh;
+    background: #000;
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(108, 92, 231, 0.3);
+    position: relative;
+}
+
+/* Видоискатель */
+.viewfinder {
+    flex: 1;
+    position: relative;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.camera-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.grid-line {
+    border: 0.5px solid rgba(255, 255, 255, 0.3);
+}
+
+.captured-photo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+}
+
+.captured-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.capture-indicator {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s ease;
+}
+
+.capture-indicator.flash {
+    opacity: 1;
+}
+
+/* Верхняя панель */
+.top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.6);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 8px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.control-btn:active {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.camera-modes {
+    display: flex;
+    gap: 20px;
+}
+
+.mode {
+    color: #888;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    transition: color 0.2s;
+}
+
+.mode.active {
+    color: #FFD700;
+    font-weight: 600;
+}
+
+/* Нижняя панель */
+.bottom-controls {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 30px 20px;
+    background: rgba(0, 0, 0, 0.6);
+    position: absolute;
+    bottom: 70px;
+    left: 0;
+    right: 0;
+    z-index: 10;
+}
+
+.capture-btn {
+    width: 75px;
+    height: 75px;
+    background: white;
+    border: 4px solid #ddd;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s;
+}
+
+.capture-btn:active {
+    transform: scale(0.9);
+}
+
+.capture-inner {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    border: 2px solid #333;
+}
+
+.gallery-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gallery-preview {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.gallery-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Просмотр фото */
+.photo-review {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.review-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.bottom-nav-frame {
+    height: 70px;
+    width: 100%;
+    border: none;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: absolute;
+    bottom: 0;
+    z-index: 5;
+}
+
+/* Анимации */
+@keyframes shutter {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}

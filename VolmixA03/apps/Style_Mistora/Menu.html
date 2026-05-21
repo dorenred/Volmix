@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Volmix S03 - Главный экран</title>
+    <link rel="stylesheet" href="Menu.css">
+</head>
+<body>
+    <div class="phone-container">
+        <!-- Статус бар -->
+        <div class="status-bar">
+            <div class="status-left">
+                <span>5G</span>
+                <span>▮▮▮▮</span>
+            </div>
+            <div class="status-center">
+                <span id="statusTime">12:45</span>
+            </div>
+            <div class="status-right">
+                <span>Wi-Fi</span>
+                <span>🔋 95%</span>
+            </div>
+        </div>
+
+        <!-- Главный экран -->
+        <div class="home-screen">
+            <!-- Часы -->
+            <div class="clock-widget">
+                <h1 class="time-display" id="timeDisplay">12:45</h1>
+                <p class="date-display" id="dateDisplay">Понедельник, 19 мая</p>
+            </div>
+
+            <!-- Сетка приложений -->
+            <div class="app-grid">
+                <!-- Ряд 1 -->
+                <div class="app-icon" onclick="openApp('Phone_Manager')">
+                    <div class="icon-circle">📞</div>
+                    <span>Телефон</span>
+                </div>
+                <div class="app-icon" onclick="openApp('Number_Phone')">
+                    <div class="icon-circle">👥</div>
+                    <span>Номера</span>
+                </div>
+                <div class="app-icon" onclick="openApp('Camera')">
+                    <div class="icon-circle">📷</div>
+                    <span>Камера</span>
+                </div>
+                <div class="app-icon" onclick="openApp('Gallery')">
+                    <div class="icon-circle">🖼️</div>
+                    <span>Галерея</span>
+                </div>
+
+                <!-- Ряд 2 -->
+                <div class="app-icon" onclick="openApp('Snake_Game')">
+                    <div class="icon-circle">🐍</div>
+                    <span>Змейка</span>
+                </div>
+                <div class="app-icon" onclick="openApp('Test_Key_Board')">
+                    <div class="icon-circle">⌨️</div>
+                    <span>Клавиатура</span>
+                </div>
+                <div class="app-icon" onclick="openApp('Setings')">
+                    <div class="icon-circle">⚙️</div>
+                    <span>Настройки</span>
+                </div>
+                <div class="app-icon" onclick="openApp('app_store')">
+                    <div class="icon-circle">🛍️</div>
+                    <span>Магазин</span>
+                </div>
+            </div>
+
+            <!-- Бейдж системы -->
+            <div class="os-badge">
+                <span>MiStoraOS 10.0</span>
+            </div>
+        </div>
+
+        <!-- Toast уведомления -->
+        <div class="toast" id="toast"></div>
+
+        <!-- Нижняя панель навигации -->
+        <iframe src="downMenu.html" class="bottom-nav-frame" frameborder="0" scrolling="no"></iframe>
+    </div>
+
+    <script src="Menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Тест клавиатуры - Volmix S03</title>
+    <link rel="stylesheet" href="Visible.css">
+</head>
+<body>
+    <div class="phone-container">
+        <div class="app-header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <h1>Тест клавиатуры</h1>
+            <button class="clear-btn" onclick="clearText()">✕</button>
+        </div>
+
+        <div class="input-area">
+            <div class="text-field" id="textField" contenteditable="true" 
+                 placeholder="Нажмите для ввода текста..."></div>
+            <div class="char-count">
+                <span id="charCount">0</span> символов
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <div class="info-item">
+                <span class="info-label">Последняя клавиша:</span>
+                <span class="info-value" id="lastKey">-</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Всего нажатий:</span>
+                <span class="info-value" id="totalKeys">0</span>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="action-btn" onclick="copyText()">📋 Копировать</button>
+            <button class="action-btn" onclick="pasteText()">📌 Вставить</button>
+            <button class="action-btn" onclick="showKeyboardInfo()">ℹ️ О клавиатуре</button>
+        </div>
+
+        <div class="keyboard-wrapper">
+            <iframe src="../Key_Board/Keyboard.html" class="keyboard-frame" 
+                    id="keyboardFrame" frameborder="0" scrolling="no"></iframe>
+        </div>
+
+        <iframe src="../Style_Mistora/downMenu.html" class="bottom-nav-frame" 
+                frameborder="0" scrolling="no"></iframe>
+    </div>
+
+    <script src="Index.js"></script>
+</body>
+</html>

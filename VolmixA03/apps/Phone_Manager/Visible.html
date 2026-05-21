@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Диспетчер телефона</title>
+    <link rel="stylesheet" href="Visible.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-header">
+            <button class="back-btn" onclick="history.back()">←</button>
+            <h1>Диспетчер телефона</h1>
+            <div class="header-actions">⋮</div>
+        </div>
+        
+        <div class="app-content">
+            <div class="stats-card">
+                <h2>Статус устройства</h2>
+                <div class="stat-item">
+                    <span>Модель</span>
+                    <span>VolmixS01</span>
+                </div>
+                <div class="stat-item">
+                    <span>ОС</span>
+                    <span>MiStoraOS 2.0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Память</span>
+                    <span>128/256 ГБ</span>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <button class="action-btn">📊 Статистика</button>
+                <button class="action-btn">🔄 Обновить</button>
+                <button class="action-btn">📋 Логи</button>
+            </div>
+        </div>
+        
+        <iframe src="downMenu.html" class="bottom-nav-frame" frameborder="0"></iframe>
+    </div>
+    
+    <script src="Index.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="Keyboard.css">
+</head>
+<body>
+    <div class="keyboard-container">
+        <!-- Строка подсказок -->
+        <div class="suggestions-row" id="suggestionsRow">
+            <span class="suggestion" onclick="selectSuggestion(this)">Привет</span>
+            <span class="suggestion" onclick="selectSuggestion(this)">Как</span>
+            <span class="suggestion" onclick="selectSuggestion(this)">Что</span>
+        </div>
+
+        <!-- Основная клавиатура -->
+        <div class="keys-section" id="keysSection">
+            <!-- Ряд 1: Цифры -->
+            <div class="key-row">
+                <button class="key" onclick="typeKey('1')">1</button>
+                <button class="key" onclick="typeKey('2')">2</button>
+                <button class="key" onclick="typeKey('3')">3</button>
+                <button class="key" onclick="typeKey('4')">4</button>
+                <button class="key" onclick="typeKey('5')">5</button>
+                <button class="key" onclick="typeKey('6')">6</button>
+                <button class="key" onclick="typeKey('7')">7</button>
+                <button class="key" onclick="typeKey('8')">8</button>
+                <button class="key" onclick="typeKey('9')">9</button>
+                <button class="key" onclick="typeKey('0')">0</button>
+            </div>
+
+            <!-- Ряд 2: Буквы -->
+            <div class="key-row">
+                <button class="key" onclick="typeKey('й')">й</button>
+                <button class="key" onclick="typeKey('ц')">ц</button>
+                <button class="key" onclick="typeKey('у')">у</button>
+                <button class="key" onclick="typeKey('к')">к</button>
+                <button class="key" onclick="typeKey('е')">е</button>
+                <button class="key" onclick="typeKey('н')">н</button>
+                <button class="key" onclick="typeKey('г')">г</button>
+                <button class="key" onclick="typeKey('ш')">ш</button>
+                <button class="key" onclick="typeKey('щ')">щ</button>
+                <button class="key" onclick="typeKey('з')">з</button>
+            </div>
+
+            <!-- Ряд 3: Буквы -->
+            <div class="key-row">
+                <button class="key" onclick="typeKey('ф')">ф</button>
+                <button class="key" onclick="typeKey('ы')">ы</button>
+                <button class="key" onclick="typeKey('в')">в</button>
+                <button class="key" onclick="typeKey('а')">а</button>
+                <button class="key" onclick="typeKey('п')">п</button>
+                <button class="key" onclick="typeKey('р')">р</button>
+                <button class="key" onclick="typeKey('о')">о</button>
+                <button class="key" onclick="typeKey('л')">л</button>
+                <button class="key" onclick="typeKey('д')">д</button>
+            </div>
+
+            <!-- Ряд 4: Буквы + Shift -->
+            <div class="key-row">
+                <button class="key key-wide" onclick="toggleShift()">⇧</button>
+                <button class="key" onclick="typeKey('я')">я</button>
+                <button class="key" onclick="typeKey('ч')">ч</button>
+                <button class="key" onclick="typeKey('с')">с</button>
+                <button class="key" onclick="typeKey('м')">м</button>
+                <button class="key" onclick="typeKey('и')">и</button>
+                <button class="key" onclick="typeKey('т')">т</button>
+                <button class="key" onclick="typeKey('ь')">ь</button>
+                <button class="key key-wide" onclick="deleteKey()">⌫</button>
+            </div>
+
+            <!-- Ряд 5: Пробел и спецсимволы -->
+            <div class="key-row">
+                <button class="key key-special" onclick="switchToSymbols()">!@#</button>
+                <button class="key key-comma" onclick="typeKey(',')">,</button>
+                <button class="key key-space" onclick="typeKey(' ')">ПРОБЕЛ</button>
+                <button class="key key-dot" onclick="typeKey('.')">.</button>
+                <button class="key key-special" onclick="typeKey('↵')">↵</button>
+            </div>
+        </div>
+
+        <!-- Символьная клавиатура -->
+        <div class="symbols-section" id="symbolsSection" style="display: none;">
+            <div class="key-row">
+                <button class="key" onclick="typeKey('!')">!</button>
+                <button class="key" onclick="typeKey('@')">@</button>
+                <button class="key" onclick="typeKey('#')">#</button>
+                <button class="key" onclick="typeKey('$')">$</button>
+                <button class="key" onclick="typeKey('%')">%</button>
+                <button class="key" onclick="typeKey('^')">^</button>
+                <button class="key" onclick="typeKey('&')">&</button>
+                <button class="key" onclick="typeKey('*')">*</button>
+                <button class="key" onclick="typeKey('(')">(</button>
+                <button class="key" onclick="typeKey(')')">)</button>
+            </div>
+            <div class="key-row">
+                <button class="key" onclick="typeKey('-')">-</button>
+                <button class="key" onclick="typeKey('_')">_</button>
+                <button class="key" onclick="typeKey('=')">=</button>
+                <button class="key" onclick="typeKey('+')">+</button>
+                <button class="key" onclick="typeKey('[')">[</button>
+                <button class="key" onclick="typeKey(']')">]</button>
+                <button class="key" onclick="typeKey('{')">{</button>
+                <button class="key" onclick="typeKey('}')">}</button>
+                <button class="key" onclick="typeKey('|')">|</button>
+            </div>
+            <div class="key-row">
+                <button class="key" onclick="typeKey(';')">;</button>
+                <button class="key" onclick="typeKey(':')">:</button>
+                <button class="key" onclick="typeKey("'")">'</button>
+                <button class="key" onclick='typeKey("\"")'>"</button>
+                <button class="key" onclick="typeKey('<')"><</button>
+                <button class="key" onclick="typeKey('>')">></button>
+                <button class="key" onclick="typeKey('/')">/</button>
+                <button class="key" onclick="typeKey('?')">?</button>
+                <button class="key" onclick="typeKey('\\')">\</button>
+            </div>
+            <div class="key-row">
+                <button class="key key-wide" onclick="switchToLetters()">ABC</button>
+                <button class="key key-space" onclick="typeKey(' ')">ПРОБЕЛ</button>
+                <button class="key key-wide" onclick="deleteKey()">⌫</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="Keyboard.js"></script>
+</body>
+</html>

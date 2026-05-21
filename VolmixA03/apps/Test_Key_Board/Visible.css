@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.phone-container {
+    width: 390px;
+    max-width: 95vw;
+    height: 844px;
+    max-height: 95vh;
+    background: linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 100%);
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(108, 92, 231, 0.3);
+    position: relative;
+}
+
+/* Хедер */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    color: white;
+    flex-shrink: 0;
+}
+
+.app-header h1 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.back-btn, .clear-btn {
+    background: none;
+    border: none;
+    color: #6C5CE7;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.back-btn:active, .clear-btn:active {
+    background: rgba(108, 92, 231, 0.2);
+}
+
+/* Поле ввода */
+.input-area {
+    padding: 15px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.text-field {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 16px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    overflow-y: auto;
+    min-height: 120px;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    transition: border-color 0.2s;
+}
+
+.text-field:empty::before {
+    content: attr(placeholder);
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.text-field:focus {
+    border-color: #6C5CE7;
+    box-shadow: 0 0 20px rgba(108, 92, 231, 0.1);
+}
+
+.char-count {
+    text-align: right;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.75rem;
+    margin-top: 6px;
+}
+
+.char-count span {
+    color: #a29bfe;
+    font-weight: 600;
+}
+
+/* Инфо панель */
+.info-panel {
+    display: flex;
+    gap: 10px;
+    padding: 0 20px 10px;
+    flex-shrink: 0;
+}
+
+.info-item {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+
+.info-label {
+    display: block;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.7rem;
+    margin-bottom: 3px;
+}
+
+.info-value {
+    display: block;
+    color: #a29bfe;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Кнопки */
+.actions {
+    display: flex;
+    gap: 8px;
+    padding: 0 20px 10px;
+    flex-shrink: 0;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 10px 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.action-btn:active {
+    background: rgba(108, 92, 231, 0.2);
+    border-color: #6C5CE7;
+    color: white;
+}
+
+/* Клавиатура */
+.keyboard-wrapper {
+    flex-shrink: 0;
+    height: 250px;
+    background: #1a1a2e;
+}
+
+.keyboard-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+/* Нижняя навигация */
+.bottom-nav-frame {
+    height: 65px;
+    width: 100%;
+    border: none;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: block;
+}
+
+/* Скроллбар */
+.text-field::-webkit-scrollbar {
+    width: 3px;
+}
+
+.text-field::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.text-field::-webkit-scrollbar-thumb {
+    background: rgba(108, 92, 231, 0.3);
+    border-radius: 10px;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

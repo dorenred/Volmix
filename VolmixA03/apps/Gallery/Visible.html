@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Галерея - Volmix S03</title>
+    <link rel="stylesheet" href="Visible.css">
+</head>
+<body>
+    <div class="phone-container">
+        <!-- Хедер -->
+        <div class="gallery-header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <h1>Галерея</h1>
+            <button class="menu-btn" onclick="showOptions()">⋯</button>
+        </div>
+
+        <!-- Вкладки -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('photos', this)">Фото</button>
+            <button class="tab" onclick="switchTab('albums', this)">Альбомы</button>
+            <button class="tab" onclick="switchTab('favorites', this)">Избранное</button>
+        </div>
+
+        <!-- Сетка фото -->
+        <div class="photos-grid" id="photosGrid">
+            <!-- Фото загружаются динамически -->
+        </div>
+
+        <!-- Пустая галерея -->
+        <div class="empty-gallery" id="emptyGallery" style="display: none;">
+            <div class="empty-icon">📸</div>
+            <p>Нет фотографий</p>
+            <button onclick="openCamera()">Сделать фото</button>
+        </div>
+
+        <!-- Просмотр фото -->
+        <div class="photo-viewer" id="photoViewer" style="display: none;">
+            <div class="viewer-header">
+                <button onclick="closeViewer()">✕</button>
+                <span id="photoDate"></span>
+                <button onclick="deleteCurrentPhoto()">🗑️</button>
+            </div>
+            <div class="viewer-content">
+                <img id="viewerImage" src="" alt="Фото">
+            </div>
+            <div class="viewer-actions">
+                <button onclick="sharePhoto()">📤 Поделиться</button>
+                <button onclick="toggleFavorite()">⭐ В избранное</button>
+                <button onclick="editPhoto()">✏️ Редактировать</button>
+            </div>
+        </div>
+
+        <iframe src="downMenu.html" class="bottom-nav-frame" frameborder="0" scrolling="no"></iframe>
+    </div>
+
+    <script src="Index.js"></script>
+</body>
+</html>
